@@ -1,0 +1,20 @@
+name: Build .dylib file
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Compile
+      run: |
+        clang++ -dynamiclib -std=c++11 -framework Foundation -o OneState_Hack.dylib OneState_Hack.cpp -lpthread
+
+    - name: Upload .dylib file
+      uses: actions/upload-artifact@v4
+      with:
+        name: OneState_Hack.dylib
+        path: OneState_Hack.dylib
